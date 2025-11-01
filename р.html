@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мысли в головах инженеров</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Auth Screen */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo i {
+            font-size: 2.2rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--light);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .auth-switch {
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .auth-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main App */
+        .app {
+            display: none;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #6507a5;
+            transform: translateY(-2px);
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--gray-light);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: #f8f9ff;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-text p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-input-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-input-label:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .file-info {
+            margin-top: 1.5rem;
+        }
+
+        .selected-file {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .file-details {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .file-details strong {
+            margin-bottom: 0.25rem;
+        }
+
+        .file-details span {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .btn-upload {
+            width: 200px;
+            margin-top: 1rem;
+        }
+
+        /* Files Section */
+        .files-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .files-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .files-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .files-table th {
+            background: var(--light);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .files-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .file-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .file-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .file-type {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #3ab0d9;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #e1156d;
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--gray-light);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Messages */
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .upload-section, .files-section {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .files-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .files-table {
+                font-size: 0.9rem;
+            }
+            
+            .file-actions {
+                flex-direction: column;
+            }
+            
+            .auth-box {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Экран авторизации -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-box">
+            <div class="auth-logo">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Интерполяция</span>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Вход</div>
+                <div class="auth-tab" data-tab="register">Регистрация</div>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <div class="message" id="loginMessage"></div>
+                
+                <div class="form-group">
+                    <label for="loginUsername">Логин</label>
+                    <input type="text" id="loginUsername" class="form-control" placeholder="Введите ваш логин">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Введите ваш пароль">
+                </div>
+                
+                <button class="btn btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+                
+                <div class="auth-switch">
+                    Нет аккаунта? <a href="#" id="showRegister">Зарегистрироваться</a>
+                </div>
+            </div>
+            
+            <div id="registerForm" class="auth-form">
+                <div class="message" id="registerMessage"></div>
+                
+                <div class="form-group">
+                    <label for="registerUsername">Логин</label>
+                    <input type="text" id="registerUsername" class="form-control" placeholder="Придумайте логин">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="Придумайте пароль">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Повторите пароль">
+                </div>
+                
+                <button class="btn btn-primary" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> Зарегистрироваться
+                </button>
+                
+                <div class="auth-switch">
+                    Уже есть аккаунт? <a href="#" id="showLogin">Войти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основное приложение -->
+    <div class="app" id="app">
+        <header>
+            <div class="container nav-container">
+                <div class="logo">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Интерполяция</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Главная</a></li>
+                        <li><a href="#upload"><i class="fas fa-upload"></i> Загрузить</a></li>
+                        <li><a href="#files"><i class="fas fa-files"></i> Мои файлы</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="userGreeting">Пользователь</span>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Добро пожаловать в Джарвис</h1>
+                <p>Безопасно загружайте, храните и делитесь файлами любого размера. Быстро, просто и бесплатно(но не всем).</p>
+                <div class="hero-buttons">
+                    <a href="#upload" class="btn btn-primary"><i class="fas fa-upload"></i> Начать загрузку</a>
+                    <a href="#files" class="btn btn-secondary"><i class="fas fa-folder-open"></i> Мои файлы</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="upload-section" id="upload">
+            <h2 class="section-title"><i class="fas fa-upload"></i> Загрузка файлов</h2>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">
+                    <h3>Перетащите файлы сюда</h3>
+                    <p>или</p>
+                </div>
+                <div class="file-input-container">
+                    <input type="file" id="fileInput" class="file-input" multiple>
+                    <label for="fileInput" class="file-input-label">
+                        <i class="fas fa-folder-open"></i> Выберите файлы
+                    </label>
+                </div>
+                <div class="file-info" id="fileInfo"></div>
+                <button class="btn btn-primary btn-upload" id="uploadBtn" disabled>
+                    <i class="fas fa-upload"></i> Загрузить файлы
+                </button>
+            </div>
+            
+            <div class="upload-info">
+                <h3><i class="fas fa-info-circle"></i> Информация о загрузке</h3>
+                <p>Максимальный размер файла: <strong>100 MB</strong></p>
+                <p>Поддерживаемые форматы: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, GIF, ZIP, RAR и другие</p>
+            </div>
+        </section>
+
+        <section class="files-section" id="files">
+            <div class="files-header">
+                <h2 class="section-title"><i class="fas fa-files"></i> Мои файлы</h2>
+                <div class="file-count">
+                    <span id="fileCount">0 файлов</span>
+                </div>
+            </div>
+            
+            <div class="files-container">
+                <table class="files-table">
+                    <thead>
+                        <tr>
+                            <th>Имя файла</th>
+                            <th>Тип</th>
+                            <th>Размер</th>
+                            <th>Дата</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="filesList">
+                        <!-- Файлы будут добавлены с помощью JavaScript -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>Файлов пока нет</h3>
+                    <p>Загрузите ваш первый файл, чтобы начать работу</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 FileCloud. Все права защищены.</p>
+                <p>Простой и удобный способ обмена файлами</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы авторизации
+            const authContainer = document.getElementById('authContainer');
+            const app = document.getElementById('app');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const showRegister = document.getElementById('showRegister');
+            const showLogin = document.getElementById('showLogin');
+            const loginMessage = document.getElementById('loginMessage');
+            const registerMessage = document.getElementById('registerMessage');
+            const authTabs = document.querySelectorAll('.auth-tab');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userGreeting = document.getElementById('userGreeting');
+            const userAvatar = document.getElementById('userAvatar');
+            
+            // Элементы загрузки файлов
+            const fileInput = document.getElementById('fileInput');
+            const fileInfo = document.getElementById('fileInfo');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const uploadArea = document.getElementById('uploadArea');
+            const filesList = document.getElementById('filesList');
+            const emptyState = document.getElementById('emptyState');
+            const fileCount = document.getElementById('fileCount');
+            
+            // Переменные для хранения данных
+            let currentUser = null;
+            let uploadedFiles = [];
+            
+            // Проверяем, есть ли активный пользователь
+            function checkAuth() {
+                const activeUser = localStorage.getItem('activeUser');
+                if (activeUser) {
+                    currentUser = JSON.parse(activeUser);
+                    showApp();
+                }
+            }
+            
+            // Показать основное приложение
+            function showApp() {
+                authContainer.style.display = 'none';
+                app.style.display = 'block';
+                
+                // Обновляем информацию о пользователе
+                userGreeting.textContent = currentUser.username;
+                userAvatar.textContent = currentUser.username.charAt(0).toUpperCase();
+                
+                // Загружаем файлы пользователя
+                loadUserFiles();
+            }
+            
+            // Загрузить файлы пользователя
+            function loadUserFiles() {
+                const userFiles = localStorage.getItem(`files_${currentUser.username}`);
+                uploadedFiles = userFiles ? JSON.parse(userFiles) : [];
+                displayFiles();
+            }
+            
+            // Сохранить файлы пользователя
+            function saveUserFiles() {
+                localStorage.setItem(`files_${currentUser.username}`, JSON.stringify(uploadedFiles));
+            }
+            
+            // Переключение между вкладками авторизации
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    authTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    loginForm.classList.remove('active');
+                    registerForm.classList.remove('active');
+                    
+                    if (tabName === 'login') {
+                        loginForm.classList.add('active');
+                    } else {
+                        registerForm.classList.add('active');
+                    }
+                    
+                    // Очищаем сообщения
+                    loginMessage.textContent = '';
+                    registerMessage.textContent = '';
+                });
+            });
+            
+            // Показать форму регистрации
+            showRegister.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.auth-tab[data-tab="register"]').click();
+            });
+            
+            // Показать форму входа
+            showLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.auth-tab[data-tab="login"]').click();
+            });
+            
+            // Обработка входа
+            loginBtn.addEventListener('click', function() {
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (!username || !password) {
+                    showMessage(loginMessage, 'Заполните все поля', 'error');
+                    return;
+                }
+                
+                // Получаем пользователей из localStorage
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('activeUser', JSON.stringify(currentUser));
+                    showApp();
+                } else {
+                    showMessage(loginMessage, 'Неверный логин или пароль', 'error');
+                }
+            });
+            
+            // Обработка регистрации
+            registerBtn.addEventListener('click', function() {
+                const username = document.getElementById('registerUsername').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                
+                if (!username || !password || !confirmPassword) {
+                    showMessage(registerMessage, 'Заполните все поля', 'error');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showMessage(registerMessage, 'Пароли не совпадают', 'error');
+                    return;
+                }
+                
+                if (password.length < 4) {
+                    showMessage(registerMessage, 'Пароль должен содержать минимум 4 символа', 'error');
+                    return;
+                }
+                
+                // Получаем пользователей из localStorage
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                
+                // Проверяем, существует ли пользователь
+                if (users.find(u => u.username === username)) {
+                    showMessage(registerMessage, 'Пользователь с таким логином уже существует', 'error');
+                    return;
+                }
+                
+                // Добавляем нового пользователя
+                const newUser = { username, password };
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Автоматически входим
+                currentUser = newUser;
+                localStorage.setItem('activeUser', JSON.stringify(currentUser));
+                showApp();
+            });
+            
+            // Выход из системы
+            logoutBtn.addEventListener('click', function() {
+                localStorage.removeItem('activeUser');
+                currentUser = null;
+                authContainer.style.display = 'flex';
+                app.style.display = 'none';
+                
+                // Очищаем формы
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('registerUsername').value = '';
+                document.getElementById('registerPassword').value = '';
+                document.getElementById('registerConfirmPassword').value = '';
+                
+                // Показываем форму входа
+                document.querySelector('.auth-tab[data-tab="login"]').click();
+            });
+            
+            // Функция для отображения сообщений
+            function showMessage(element, text, type) {
+                element.textContent = text;
+                element.className = `message ${type}`;
+            }
+            
+            // Функция для отображения загруженных файлов
+            function displayFiles() {
+                filesList.innerHTML = '';
+                
+                if (uploadedFiles.length === 0) {
+                    emptyState.style.display = 'block';
+                    fileCount.textContent = '0 файлов';
+                    return;
+                }
+                
+                emptyState.style.display = 'none';
+                fileCount.textContent = `${uploadedFiles.length} файл(ов)`;
+                
+                uploadedFiles.forEach((file, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Форматирование размера файла
+                    let sizeText = '';
+                    if (file.size < 1024) {
+                        sizeText = file.size + ' B';
+                    } else if (file.size < 1024 * 1024) {
+                        sizeText = (file.size / 1024).toFixed(2) + ' KB';
+                    } else {
+                        sizeText = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+                    }
+                    
+                    // Определение типа файла
+                    let fileType = 'FILE';
+                    if (file.name.includes('.')) {
+                        fileType = file.name.split('.').pop().toUpperCase();
+                    }
+                    
+                    // Форматирование даты
+                    const date = new Date(file.date);
+                    const dateText = date.toLocaleDateString('ru-RU');
+                    
+                    row.innerHTML = `
+                        <td class="file-name">
+                            <i class="fas fa-file file-icon"></i>
+                            <span>${file.name}</span>
+                        </td>
+                        <td><span class="file-type">${fileType}</span></td>
+                        <td>${sizeText}</td>
+                        <td>${dateText}</td>
+                        <td class="file-actions">
+                            <a href="${file.url}" class="btn-action btn-download" download="${file.name}">
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <button class="btn-action btn-delete" onclick="deleteFile(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    
+                    filesList.appendChild(row);
+                });
+            }
+            
+            // Функция для удаления файла
+            window.deleteFile = function(index) {
+                if (confirm('Вы уверены, что хотите удалить этот файл?')) {
+                    // Освобождаем URL объекта
+                    URL.revokeObjectURL(uploadedFiles[index].url);
+                    
+                    uploadedFiles.splice(index, 1);
+                    saveUserFiles();
+                    displayFiles();
+                }
+            };
+            
+            // Обработка выбора файлов
+            fileInput.addEventListener('change', function(e) {
+                handleFiles(this.files);
+            });
+            
+            // Drag and drop функциональность
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+            
+            // Обработка файлов
+            function handleFiles(files) {
+                if (files.length === 0) return;
+                
+                fileInfo.innerHTML = '';
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    
+                    // Проверка размера файла (максимум 100MB)
+                    if (file.size > 100 * 1024 * 1024) {
+                        alert(`Файл "${file.name}" слишком большой. Максимальный размер: 100MB`);
+                        continue;
+                    }
+                    
+                    const fileElement = document.createElement('div');
+                    fileElement.className = 'selected-file';
+                    
+                    const fileSize = (file.size / (1024 * 1024)).toFixed(2);
+                    
+                    fileElement.innerHTML = `
+                        <i class="fas fa-file"></i>
+                        <div class="file-details">
+                            <strong>${file.name}</strong>
+                            <span>${fileSize} MB</span>
+                        </div>
+                    `;
+                    
+                    fileInfo.appendChild(fileElement);
+                }
+                
+                uploadBtn.disabled = false;
+                uploadBtn.files = files;
+            }
+            
+            // Обработка загрузки файлов
+            uploadBtn.addEventListener('click', function() {
+                const files = uploadBtn.files;
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    
+                    // Создаем URL для файла
+                    const fileURL = URL.createObjectURL(file);
+                    
+                    // Добавляем файл в список
+                    uploadedFiles.unshift({
+                        name: file.name,
+                        size: file.size,
+                        date: new Date().toISOString(),
+                        url: fileURL
+                    });
+                }
+                
+                // Сохраняем в localStorage
+                saveUserFiles();
+                
+                // Сбрасываем форму
+                fileInput.value = '';
+                fileInfo.innerHTML = '';
+                uploadBtn.disabled = true;
+                
+                // Показываем уведомление
+                alert('Файлы успешно загружены!');
+                
+                // Обновляем список файлов
+                displayFiles();
+            });
+            
+            // Проверяем авторизацию при загрузке страницы
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
